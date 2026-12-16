@@ -8,8 +8,6 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import AppPage from './pages/AppPage'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
-import SmoothScroll from './components/SmoothScroll'
-import { getLenis } from './lib/lenis'
 
 const Nav = () => {
   const location = useLocation()
@@ -34,42 +32,20 @@ function ScrollManager() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    if (pathname !== '/about' && !(pathname === '/' && hash)) return
     const target = hash && document.getElementById(hash.slice(1))
-    const lenis = getLenis()
-    if (lenis) {
-      lenis.resize()
-      lenis.scrollTo(target || 0, { immediate: true })
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' })
     } else {
-      window.scrollTo({ top: target ? target.offsetTop - 64 : 0, behavior: 'instant' })
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }, [pathname, hash])
 
-  useEffect(() => {
-    const onClick = (e) => {
-      const a = e.target.closest('a[href^="#"]')
-      if (!a) return
-      const id = a.getAttribute('href').slice(1)
-      const el = document.getElementById(id)
-      if (!el) return
-      e.preventDefault()
-      const lenis = getLenis()
-      if (lenis) {
-        lenis.scrollTo(el)
-      } else {
-        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
-      }
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
   return null
 }
 
 export function AppShell() {
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll />
       <ScrollManager />
       <Nav />
       <Routes>

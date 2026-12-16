@@ -17,8 +17,10 @@
 
 /* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html, body, #root { height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+html, body, #root { min-height: 100%; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -233,7 +235,7 @@ body {
 .feature-notes { grid-column: 1 / -1; }
 details summary { cursor: pointer; }
 .feature-notes div { max-width: 68ch; }
-#about, #work, #contact { scroll-margin-top: 62px; }
+#top, #about, #work, #contact { scroll-margin-top: 62px; }
 .section h2 + .product-rows, .section h2 + .grid { margin-top: 22px; }
 .container .footer { flex-wrap: wrap; color: var(--muted); }
 .footer details { margin-left: auto; }
