@@ -26,6 +26,7 @@ function parseFrontmatter(raw) {
 function collectContent() {
   const routes = [{ path: '/', lastmod: null, priority: '1.0', changefreq: 'monthly' }]
 
+  routes.push({ path: '/about', lastmod: null, priority: '0.8', changefreq: 'monthly' })
   routes.push({ path: '/blog', lastmod: null, priority: '0.8', changefreq: 'weekly' })
   const postsDir = path.join(rootDir, 'src/posts')
   const posts = []
@@ -68,6 +69,7 @@ function writeLlmsTxt(posts, apps) {
   lines.push('')
   lines.push('> Product engineer with 14+ years building web and iOS products for pharma, healthcare, and publishing (GE, NFL, Sesame Street). Currently focused on AI-powered React and iOS products, and writing about practical, non-hyped AI use.')
   lines.push('')
+  lines.push('[About Nate Guy](https://llamakid.com/about)', '')
   lines.push('## Contact')
   lines.push('')
   lines.push('- Email: itsnateguy@gmail.com')

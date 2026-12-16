@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-do
 import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'framer-motion'
 import Home from './pages/Home'
+import About from './pages/About'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import AppPage from './pages/AppPage'
 import Blog from './pages/Blog'
@@ -12,16 +13,16 @@ import { getLenis } from './lib/lenis'
 
 const Nav = () => {
   const location = useLocation()
-  const isHome = location.pathname === '/'
+  const isAbout = location.pathname === '/about'
 
   return (
     <header className="nav">
       <Link className="logo" to="/"><span className="logo-llama">llama</span><span className="logo-kid">kid</span></Link>
-      {isHome && (
+      {(location.pathname === '/' || isAbout) && (
         <nav>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          {isAbout ? <Link to="/#work">Work</Link> : <a href="#work">Work</a>}
+          <Link to="/about" aria-current={isAbout ? "page" : undefined}>About</Link>
+          {isAbout ? <Link to="/#contact">Contact</Link> : <a href="#contact">Contact</a>}
           <Link to="/blog">Blog</Link>
         </nav>
       )}
@@ -30,6 +31,20 @@ const Nav = () => {
 }
 
 function ScrollManager() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (pathname !== '/about' && !(pathname === '/' && hash)) return
+    const target = hash && document.getElementById(hash.slice(1))
+    const lenis = getLenis()
+    if (lenis) {
+      lenis.resize()
+      lenis.scrollTo(target || 0, { immediate: true })
+    } else {
+      window.scrollTo({ top: target ? target.offsetTop - 64 : 0, behavior: 'instant' })
+    }
+  }, [pathname, hash])
+
   useEffect(() => {
     const onClick = (e) => {
       const a = e.target.closest('a[href^="#"]')
@@ -40,9 +55,9 @@ function ScrollManager() {
       e.preventDefault()
       const lenis = getLenis()
       if (lenis) {
-        lenis.scrollTo(el, { offset: -64 })
+        lenis.scrollTo(el)
       } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
       }
     }
     document.addEventListener('click', onClick)
@@ -59,6 +74,7 @@ export function AppShell() {
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/privacy/:slug" element={<PrivacyPolicy />} />
         <Route path="/apps/:slug" element={<AppPage />} />
         <Route path="/blog" element={<Blog />} />

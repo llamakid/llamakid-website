@@ -164,11 +164,12 @@ export default function Home() {
         <div className="about-wrap">
           <div className="about-text">
             <p>
-              At ScrollMotion, I worked on interactive presentations. Today I build software for pharmaceutical teams and design my own products, from iOS games to Clearly, AI, a school for people learning to use AI.
+              I’m Nate, a product engineer, musician and dad. I came to software through music and graphic design. The first time I changed a line of HTML and saw the page change in my browser, I was hooked.
             </p>
             <p>
-              I also build tools for AI agents. One of my Model Context Protocol (MCP) servers helps agents research the App Store. I decide what data to return and how to structure it so the agent can make useful comparisons.
+              I love a good puzzle, especially the kind you find by watching someone use something you built. Where did they get stuck? What could I change to make it easier next time?
             </p>
+            <Link className="story-link" to="/about">Read my story →</Link>
           </div>
           <figure className="about-photo">
             <img
