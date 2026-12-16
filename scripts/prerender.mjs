@@ -66,7 +66,7 @@ function writeLlmsTxt(posts, apps) {
   const lines = []
   lines.push('# Nate Guy — llamakid.com')
   lines.push('')
-  lines.push('> Developer & designer with 14+ years building web and iOS products for pharma, healthcare, and publishing (GE, NFL, Sesame Street). Currently focused on AI-powered React and iOS products, and writing about practical, non-hyped AI use.')
+  lines.push('> Product engineer with 14+ years building web and iOS products for pharma, healthcare, and publishing (GE, NFL, Sesame Street). Currently focused on AI-powered React and iOS products, and writing about practical, non-hyped AI use.')
   lines.push('')
   lines.push('## Contact')
   lines.push('')
@@ -74,6 +74,7 @@ function writeLlmsTxt(posts, apps) {
   lines.push('- LinkedIn: https://www.linkedin.com/in/nathanguy/')
   lines.push('- GitHub: https://github.com/llamakid')
   lines.push('')
+  lines.push('## Featured project', '', '- [Scout](https://llamakid-scout.vercel.app/): Compare homeowner feedback with sales presentation page visits and test an interactive estimate.', '')
   lines.push('## Apps')
   lines.push('')
   for (const app of apps) {

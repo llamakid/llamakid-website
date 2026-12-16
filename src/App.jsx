@@ -19,8 +19,8 @@ const Nav = () => {
       <Link className="logo" to="/"><span className="logo-llama">llama</span><span className="logo-kid">kid</span></Link>
       {isHome && (
         <nav>
-          <a href="#about">About</a>
           <a href="#work">Work</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <Link to="/blog">Blog</Link>
         </nav>
