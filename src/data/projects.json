@@ -20,6 +20,18 @@
     "type": "product"
   },
   {
+    "title": "BurnWatch",
+    "summary": "A native macOS menubar app that shows developers exactly how fast they're burning tokens across Claude Code and Codex, reading local transcripts with zero network requests.",
+    "image": "/assets/burnwatchIcon.png",
+    "link": "/apps/burnwatch",
+    "tags": [
+      "macOS",
+      "Swift",
+      "Menubar App"
+    ],
+    "type": "product"
+  },
+  {
     "title": "Clearly: Explain This",
     "summary": "Custom GPT that turns confusing information into clear, plain-English explanations without jargon, assumptions, or judgment.",
     "image": "./assets/clearlyExplainThisScreenshot.png",
@@ -64,18 +76,6 @@
       "iOS",
       "SwiftUI",
       "Game"
-    ],
-    "type": "product"
-  },
-  {
-    "title": "BurnWatch",
-    "summary": "A native macOS menubar app that shows developers exactly how fast they're burning tokens across Claude Code and Codex, reading local transcripts with zero network requests.",
-    "image": "/assets/burnwatchIcon.png",
-    "link": "/apps/burnwatch",
-    "tags": [
-      "macOS",
-      "Swift",
-      "Menubar App"
     ],
     "type": "product"
   },
