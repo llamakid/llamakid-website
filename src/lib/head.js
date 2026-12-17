@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
 export const SITE_URL = 'https://llamakid.com'
-export const DEFAULT_TITLE = 'Nate Guy — Portfolio'
-export const DEFAULT_DESCRIPTION = 'Nate Guy — developer & designer. React, web, iOS, AI automation.'
+export const DEFAULT_TITLE = 'Nate Guy — Product Engineer'
+export const DEFAULT_DESCRIPTION = 'Nate Guy is a product engineer with 14+ years building web and iOS software. Explore Scout, Clearly, AI and tools for AI agents.'
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/nateHeader.jpg`
 
 export function computeHeadValues({ title, description, path = '/', image, jsonLd, type = 'website', publishedTime, noindex = false } = {}) {

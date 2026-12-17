@@ -1,13 +1,33 @@
 [
   {
+    "title": "Scout",
+    "type": "featured",
+    "image": "/assets/scout-demo.png",
+    "link": "https://llamakid-scout.vercel.app/",
+    "summary": "A homeowner asks what three extra sheets of plywood will cost. Should the sales team explain the estimate differently, or change the page itself?"
+  },
+  {
     "title": "Clearly, AI",
-    "summary": "A school for everyday people who actually want to use AI. No jargon, no tech background, no overwhelm. Practical lessons plus custom AI tools that do it for you.",
+    "summary": "I built 150 lessons across five courses and tools for everyday tasks. Paste a confusing email to get a plain-English explanation and a draft reply.",
     "image": "./assets/clearlyAIScreenshot.png",
     "link": "https://learnaiclearly.com",
     "tags": [
-      "AI",
-      "Education",
-      "Product"
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Claude"
+    ],
+    "type": "product"
+  },
+  {
+    "title": "BurnWatch",
+    "summary": "A native macOS menubar app that shows developers exactly how fast they're burning tokens across Claude Code and Codex, reading local transcripts with zero network requests.",
+    "image": "/assets/burnwatchIcon.png",
+    "link": "/apps/burnwatch",
+    "tags": [
+      "macOS",
+      "Swift",
+      "Menubar App"
     ],
     "type": "product"
   },
@@ -56,18 +76,6 @@
       "iOS",
       "SwiftUI",
       "Game"
-    ],
-    "type": "product"
-  },
-  {
-    "title": "BurnWatch",
-    "summary": "A native macOS menubar app that shows developers exactly how fast they're burning tokens across Claude Code and Codex, reading local transcripts with zero network requests.",
-    "image": "/assets/burnwatchIcon.png",
-    "link": "/apps/burnwatch",
-    "tags": [
-      "macOS",
-      "Swift",
-      "Menubar App"
     ],
     "type": "product"
   },
@@ -149,7 +157,7 @@
   },
   {
     "title": "Atlantic Bay Mortgage Group",
-    "summary": "Mortgage Calculators for the ABMG website. As well as individulat Mortgage Banker's websites.",
+    "summary": "Built mortgage calculators and individual websites for mortgage bankers at Atlantic Bay Mortgage Group.",
     "image": "./assets/abmgScreenshot.png",
     "link": "https://atlanticbat.com",
     "tags": [

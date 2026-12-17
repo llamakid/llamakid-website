@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import policies from '../data/privacy.json'
 import projects from '../data/projects.json'
 import { useHead, DEFAULT_DESCRIPTION } from '../lib/head'
 import HeroBackground from '../components/HeroBackground'
@@ -15,32 +16,34 @@ const stagger = {
   show: { transition: { staggerChildren: 0.1 } },
 }
 
-const phraseUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-}
+const scout = projects.find(p => p.type === 'featured')
 
-const phraseStagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.18 } },
+function FeaturedProject() {
+  return (
+    <article className="feature" aria-labelledby="scout-title">
+      <div>
+        <p className="feature-label">Featured project</p>
+        <h3 id="scout-title">{scout.title}</h3>
+        <p>{scout.summary}</p>
+        <p>I built Scout to help a roofing manager trace that question back to a sales visit, try an interactive calculator and plan a test with the team.</p>
+        <a className="demo-link" href={scout.link} target="_blank" rel="noreferrer">
+          Try the 60-second demo <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <a className="feature-image" href={scout.link} target="_blank" rel="noreferrer" aria-label="Open Scout in a new tab">
+        <img src={scout.image} width="1280" height="820" alt="Scout compares mentions of extra costs across appointments where the estimate page was viewed or skipped." />
+      </a>
+      <details className="feature-notes">
+        <summary>How I tested the AI</summary>
+        <div>
+          <p>“When will the crew arrive?” is a scheduling question. “Please leave an extra brochure” has nothing to do with price. My first keyword rules got both wrong.</p>
+          <p>I paired those rules with MiniLM, a language model that matches phrases by meaning. On 20 fictional test notes, the combination found all 17 labeled topic matches with one false match. Keywords alone found 12 and made three false matches.</p>
+          <p>The model mistook a question about crew experience for a scheduling question. That’s why every match links back to the homeowner’s words. The Node.js app runs the model locally. The public demo uses precomputed results from fictional appointments.</p>
+        </div>
+      </details>
+    </article>
+  )
 }
-
-const Statement = () => (
-  <motion.section
-    className="statement"
-    variants={phraseStagger}
-    initial="hidden"
-    whileInView="show"
-    viewport={{ once: true, amount: 0.6 }}
-  >
-    <p>
-      <motion.span variants={phraseUp}>I solve real problems with software — </motion.span>
-      <motion.span className="statement-accent statement-orange" variants={phraseUp}>no hype</motion.span>
-      <motion.span variants={phraseUp}>, just </motion.span>
-      <motion.span className="statement-accent statement-sky" variants={phraseUp}>things that work.</motion.span>
-    </p>
-  </motion.section>
-)
 
 const CardInner = ({ p }) => (
   <>
@@ -133,16 +136,20 @@ export default function Home() {
         <div className="hero-content">
           <h1 className="hero-name"><span className="name-first">Nate</span> <span className="name-last">Guy</span></h1>
           <p className="hero-tagline">
-            Developer &amp; designer building web and iOS products for 14+ years.
+            <strong>Product Engineer</strong>
+            I’ve spent 14+ years designing and building web and iOS apps. My latest projects use AI to research markets and make sense of customer feedback.
           </p>
           <div className="hero-actions">
-            <a href="#work" className="btn btn-primary">View Work</a>
-            <a href="#contact" className="btn btn-ghost">Get in Touch</a>
+            <a href="#work" className="btn btn-primary">Explore my work ↓</a>
+            <a href="#contact" className="btn btn-ghost">Get in touch</a>
           </div>
         </div>
       </section>
 
-      <Statement />
+      <section id="work" className="section work-intro">
+        <h2 className="sr-only">Selected work</h2>
+        <FeaturedProject />
+      </section>
 
       {/* About */}
       <motion.section
@@ -157,11 +164,12 @@ export default function Home() {
         <div className="about-wrap">
           <div className="about-text">
             <p>
-              I build web apps, enterprise platforms, and AI-powered tools — with a focus on making
-              technology feel simple and human. Currently working at a web agency, shipping everything
-              from marketing sites to complex enterprise systems, with a growing focus on AI tools and
-              workflows.
+              I’m Nate, a product engineer, musician and dad. I came to software through music and graphic design. The first time I changed a line of HTML and saw the page change in my browser, I was hooked.
             </p>
+            <p>
+              I love a good puzzle, especially the kind you find by watching someone use something you built. Where did they get stuck? What could I change to make it easier next time?
+            </p>
+            <Link className="story-link" to="/about">Read my story →</Link>
           </div>
           <figure className="about-photo">
             <img
@@ -174,19 +182,8 @@ export default function Home() {
         </div>
       </motion.section>
 
-      {/* Work */}
-      <motion.section
-        id="work"
-        className="section"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        <h2>Selected Work</h2>
-        <p className="section-sub">Products I've built and shipped, plus client &amp; agency work.</p>
-
-        <h3 className="work-subheading">Products</h3>
+      <section className="section">
+        <h2>More products</h2>
         <motion.div
           className="product-rows"
           variants={stagger}
@@ -197,7 +194,7 @@ export default function Home() {
           {products.map(p => <ProductRow key={p.title} p={p} />)}
         </motion.div>
 
-        <h3 className="work-subheading">Client &amp; Agency Work</h3>
+        <h2>Client and agency work</h2>
         <motion.div
           className="grid"
           variants={stagger}
@@ -211,7 +208,7 @@ export default function Home() {
             </motion.div>
           ))}
         </motion.div>
-      </motion.section>
+      </section>
 
       {/* Contact */}
       <motion.section
@@ -222,8 +219,8 @@ export default function Home() {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
       >
-        <h2>Get in Touch</h2>
-        <p className="section-sub">Have a project, role, or collaboration in mind?</p>
+        <h2>Get in touch</h2>
+        <p className="section-sub">Want to talk about a product engineering role or something you’re building?</p>
         <div className="contact-links">
           <a href="mailto:itsnateguy@gmail.com" className="contact-link">
             <span className="contact-icon">✉</span>
@@ -243,7 +240,13 @@ export default function Home() {
       <footer className="footer">
         <span>© {new Date().getFullYear()} Nate Guy</span>
         <span className="footer-sep">·</span>
-        <a href="/privacy/example-app" className="footer-link">Privacy Policies</a>
+        <a href="#top" className="footer-link">Back to top ↑</a>
+        <details>
+          <summary>App privacy policies</summary>
+          {policies.filter(p => p.slug !== 'example-app').map(p => (
+            <Link key={p.slug} to={`/privacy/${p.slug}`}>{p.appName}</Link>
+          ))}
+        </details>
       </footer>
     </main>
   )
